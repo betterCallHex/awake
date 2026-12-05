@@ -108,21 +108,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func render() {
-        let image = icon()
-        image?.isTemplate = true
-        statusItem.button?.image = image
+        statusItem.button?.image = cupIcon().image
         statusItem.button?.toolTip = toolTip()
     }
 
-    private func icon() -> NSImage? {
-        if isAlwaysAwake {
-            return NSImage(systemSymbolName: "cup.and.saucer.fill", accessibilityDescription: "Awake: on")
-        }
-        if holdsAssertion {
-            return NSImage(systemSymbolName: "cup.and.heat.waves.fill", accessibilityDescription: "Awake: on automatically")
-                ?? NSImage(systemSymbolName: "cup.and.saucer.fill", accessibilityDescription: "Awake: on automatically")
-        }
-        return NSImage(systemSymbolName: "cup.and.saucer", accessibilityDescription: "Awake: off")
+    private func cupIcon() -> CupIcon {
+        if isAlwaysAwake { return .onSaucer }
+        return holdsAssertion ? .steaming : .outlined
     }
 
     private func toolTip() -> String {
