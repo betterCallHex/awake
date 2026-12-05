@@ -4,7 +4,7 @@
 
 <h1 align="center">Awake</h1>
 
-<p align="center">A tiny native macOS menu bar app that keeps your Mac awake.<br>One click, or none: it also wakes up by itself while music plays or Claude works.<br>No windows, no Dock icon, ~450 lines of Swift.</p>
+<p align="center">A tiny native macOS menu bar app that keeps your Mac awake.<br>One click, or none: it also wakes up by itself while music plays or Claude works.<br>No windows, no Dock icon, ~530 lines of Swift.</p>
 
 ## Features
 
